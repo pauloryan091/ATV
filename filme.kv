@@ -1,0 +1,74 @@
+#:kivy 2.3.0
+
+# ==========================
+# TELA DE BOAS-VINDAS
+# ==========================
+<TelaBoasVindas>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 20
+
+        # Título
+        Label:
+            text: "DIGITE SEU NOME:"
+            font_size: 24
+            color: 0, 0.5, 1, 1  # Azul claro
+
+        # Campo de entrada do nome
+        TextInput:
+            id: nome_input
+            font_size: 20
+            multiline: False
+            background_color: 0.9, 0.9, 0.9, 1  # Cinza claro
+            foreground_color: 0, 0, 0, 1  # Texto preto
+
+        # Botão para ir para a tela de sugestão
+        Button:
+            text: "CONTINUAR"
+            font_size: 20
+            background_color: 0.2, 0.6, 0.9, 1  # Azul
+            color: 1, 1, 1, 1  # Texto branco
+            on_release: root.ir_para_sugestao()
+
+
+# ==========================
+# TELA DE SUGESTÃO DE FILMES
+# ==========================
+<TelaSugestao>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 20
+
+        # Boas-vindas personalizada
+        Label:
+            id: label_boas_vindas
+            text: ""
+            font_size: 24
+            color: 1, 0.5, 0, 1  # Laranja
+
+        # Seleção de gênero
+        Spinner:
+            id: spinner
+            text: "SELECIONA UM GENERO"
+            values: ["Ação", "Comédia", "Animação"]
+            font_size: 20
+            color: 0, 0, 0, 1  # Texto preto
+            background_color: 0.8, 0.8, 0.8, 1  # Cinza claro
+
+        # Botão para sugerir filme
+        Button:
+            text: "Sugerir Filme"
+            font_size: 20
+            background_color: 0, 0.7, 0.3, 1  # Verde
+            color: 1, 1, 1, 1  # Texto branco
+            on_release: root.sugerir_filme()
+            disabled: spinner.text == "Selecione um gênero"
+
+        # Label para exibir o filme sugerido
+        Label:
+            id: label_filme
+            text: ""
+            font_size: 22
+            color: 0.8, 0, 0, 1  # Vermelho escuro
